@@ -430,35 +430,61 @@ func (s *ProductService) GetProductsByType(
 
 		products[i].Images = images
 
-		for _, image := range images {
-
-			if image.IsPrimary {
-
-				products[i].Thumbnail =
-					&image.ImageURL
-
-				break
-			}
+		if products[i].Thumbnail == nil && len(images) > 0 {
+			products[i].Thumbnail = &images[0].ImageURL
 		}
 
-		if products[i].Thumbnail == nil &&
-			len(images) > 0 {
-
-			products[i].Thumbnail =
-				&images[0].ImageURL
-		}
-
-		specifications, err :=
-			s.repo.GetProductSpecificationsByProductID(
-				products[i].ID,
-			)
+		specifications, err := s.repo.GetProductSpecificationsByProductID(
+			products[i].ID,
+		)
 
 		if err != nil {
 			return nil, err
 		}
 
-		products[i].Specifications =
-			specifications
+		products[i].Specifications = specifications
+	}
+
+	return products, nil
+}
+
+func (s *ProductService) GetProductsByTypes(
+	types []string,
+) ([]models.Product, error) {
+
+	products, err := s.repo.GetProductsByTypes(
+		types,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	for i := range products {
+
+		images, err := s.repo.GetProductImagesByProductID(
+			products[i].ID,
+		)
+
+		if err != nil {
+			return nil, err
+		}
+
+		products[i].Images = images
+
+		if products[i].Thumbnail == nil && len(images) > 0 {
+			products[i].Thumbnail = &images[0].ImageURL
+		}
+
+		specifications, err := s.repo.GetProductSpecificationsByProductID(
+			products[i].ID,
+		)
+
+		if err != nil {
+			return nil, err
+		}
+
+		products[i].Specifications = specifications
 	}
 
 	return products, nil

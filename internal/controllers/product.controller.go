@@ -887,22 +887,27 @@ func (c *ProductController) GetProductsAPI(
 		"limit",
 	)
 
-	productType := strings.ToUpper(
-		strings.TrimSpace(
-			r.URL.Query().Get("type"),
-		),
-	)
+	var types []string
+	rawTypes := r.URL.Query()["type"]
+	for _, t := range rawTypes {
+		for _, part := range strings.Split(t, ",") {
+			cleaned := strings.ToUpper(strings.TrimSpace(part))
+			if cleaned != "" {
+				types = append(types, cleaned)
+			}
+		}
+	}
 
 	var (
 		products []models.Product
 		err      error
 	)
 
-	// Filter by type if provided
-	if productType != "" {
+	// Filter by types if provided
+	if len(types) > 0 {
 
-		products, err = c.service.GetProductsByType(
-			productType,
+		products, err = c.service.GetProductsByTypes(
+			types,
 		)
 
 	} else {

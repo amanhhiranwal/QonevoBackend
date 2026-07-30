@@ -3,6 +3,8 @@ package repositories
 import (
 	"context"
 	"database/sql"
+	"fmt"
+	"strings"
 
 	"qonevo-backend/internal/models"
 )
@@ -985,6 +987,58 @@ ORDER BY p.created_at DESC
 		return nil, err
 	}
 
+	defer rows.Close()
+
+	return r.scanProducts(rows)
+}
+
+func (r *ProductRepository) GetProductsByTypes(
+	types []string,
+) ([]models.Product, error) {
+
+	if len(types) == 0 {
+		return r.GetProducts()
+	}
+	if len(types) == 1 {
+		return r.GetProductsByType(types[0])
+	}
+
+	placeholders := make([]string, len(types))
+	args := make([]any, len(types))
+	for i, t := range types {
+		placeholders[i] = fmt.Sprintf("$%d", i+1)
+		args[i] = t
+	}
+
+	query := fmt.Sprintf(`
+	SELECT
+		p.id,
+		p.product_type,
+		p.name,
+		p.slug,
+		p.subheading,
+		p.google_integration,
+		p.is_active,
+
+		(
+			SELECT image_url
+			FROM product_images
+			WHERE product_id = p.id
+			ORDER BY is_primary DESC, created_at ASC
+			LIMIT 1
+		) AS image_url,
+
+		p.created_at,
+		p.updated_at
+	FROM products p
+	WHERE p.product_type IN (%s)
+	ORDER BY p.created_at DESC
+	`, strings.Join(placeholders, ","))
+
+	rows, err := r.db.Query(query, args...)
+	if err != nil {
+		return nil, err
+	}
 	defer rows.Close()
 
 	return r.scanProducts(rows)
