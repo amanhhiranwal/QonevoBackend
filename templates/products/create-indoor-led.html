@@ -58,23 +58,15 @@
                             <textarea name="subheading" rows="3" class="product-input">{{.Product.Subheading}}</textarea>
                         </div>
 
-                        <!-- INDOOR LED DISPLAY SPECIFICATIONS -->
+                        <!-- MODULE SPECIFICATIONS -->
 
                         <div class="full-width">
                             <h3 class="spec-title">
-                                Indoor LED Display Specifications
+                                Module Specifications
                             </h3>
                         </div>
 
-                        <!-- 1. LED Configuration -->
-                        <div class="form-group">
-                            <label>LED Configuration</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="LED Configuration">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. SMD1010 / SMD1515" value="{{index .Specs `LED Configuration`}}">
-                        </div>
-
-                        <!-- 2. Pixel Pitch (mm) -->
+                        <!-- 1. Pixel Pitch (mm) -->
                         <div class="form-group">
                             <label>Pixel Pitch (mm)</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
@@ -82,151 +74,79 @@
                             <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. P1.25, P1.53, P1.86, P2.0" value="{{index .Specs `Pixel Pitch (mm)`}}">
                         </div>
 
-                        <!-- 3. Module Resolution (WxH) -->
+                        <!-- 2. Module Resolution (Dots) -->
                         <div class="form-group">
-                            <label>Module Resolution (WxH)</label>
+                            <label>Module Resolution (Dots)</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Module Resolution (WxH)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 320x160" value="{{index .Specs `Module Resolution (WxH)`}}">
+                            <input type="hidden" name="spec_key[]" value="Module Resolution (Dots)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 320x160" value="{{index .Specs `Module Resolution (Dots)`}}">
                         </div>
 
-                        <!-- 4. Module Size (mm) (WxH) -->
+                        <!-- 3. Module Size (mm) -->
                         <div class="form-group">
-                            <label>Module Size (mm) (WxH)</label>
+                            <label>Module Size (mm)</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Module Size (mm) (WxH)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 320x160" value="{{index .Specs `Module Size (mm) (WxH)`}}">
+                            <input type="hidden" name="spec_key[]" value="Module Size (mm)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 320x160" value="{{index .Specs `Module Size (mm)`}}">
                         </div>
 
-                        <!-- 5. Module Weight (Kg) -->
+                        <!-- 4. Pixel Density (Dots/m²) -->
                         <div class="form-group">
-                            <label>Module Weight (Kg)</label>
+                            <label>Pixel Density (Dots/m²)</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Module Weight (Kg)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 0.35" value="{{index .Specs `Module Weight (Kg)`}}">
+                            <input type="hidden" name="spec_key[]" value="Pixel Density (Dots/m²)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 640000" value="{{index .Specs `Pixel Density (Dots/m²)`}}">
                         </div>
 
-                        <!-- 6. Module Area (m²) -->
+                        <!-- 5. Scan -->
                         <div class="form-group">
-                            <label>Module Area (m²)</label>
+                            <label>Scan</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Module Area (m²)">
-                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Module Area (m²)`}}">
+                            <input type="hidden" name="spec_key[]" value="Scan">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 1/32 Scan" value="{{index .Specs `Scan`}}">
                         </div>
 
-                        <!-- 7. Pixel Density (dots/m²) -->
-                        <div class="form-group">
-                            <label>Pixel Density (dots/m²)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Pixel Density (dots/m²)">
-                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Pixel Density (dots/m²)`}}">
+                        <!-- CABINET SPECIFICATIONS -->
+
+                        <div class="full-width">
+                            <h3 class="spec-title">
+                                Cabinet Specifications
+                            </h3>
                         </div>
 
-                        <!-- 8. White Balance Brightness (nits) -->
+                        <!-- 6. Cabinet Size (mm) -->
                         <div class="form-group">
-                            <label>White Balance Brightness (nits)</label>
+                            <label>Cabinet Size (mm)</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="White Balance Brightness (nits)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 600 - 800" value="{{index .Specs `White Balance Brightness (nits)`}}">
+                            <input type="hidden" name="spec_key[]" value="Cabinet Size (mm)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 640x480" value="{{index .Specs `Cabinet Size (mm)`}}">
                         </div>
 
-                        <!-- 9. Color Temperature (K) -->
+                        <!-- 7. Cabinet Resolution (Dots) -->
                         <div class="form-group">
-                            <label>Color Temperature (K)</label>
+                            <label>Cabinet Resolution (Dots)</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Color Temperature (K)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 3000K - 9500K" value="{{index .Specs `Color Temperature (K)`}}">
+                            <input type="hidden" name="spec_key[]" value="Cabinet Resolution (Dots)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 512x384" value="{{index .Specs `Cabinet Resolution (Dots)`}}">
                         </div>
 
-                        <!-- 10. Horizontal Viewing Angle -->
-                        <div class="form-group">
-                            <label>Horizontal Viewing Angle</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Horizontal Viewing Angle">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 160°" value="{{index .Specs `Horizontal Viewing Angle`}}">
+                        <!-- SCREEN SPECIFICATIONS -->
+
+                        <div class="full-width">
+                            <h3 class="spec-title">
+                                Screen Specifications
+                            </h3>
                         </div>
 
-                        <!-- 11. Vertical Viewing Angle -->
+                        <!-- 8. Brightness (cd/m²) -->
                         <div class="form-group">
-                            <label>Vertical Viewing Angle</label>
+                            <label>Brightness (cd/m²)</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Vertical Viewing Angle">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 140°" value="{{index .Specs `Vertical Viewing Angle`}}">
+                            <input type="hidden" name="spec_key[]" value="Brightness (cd/m²)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 600" value="{{index .Specs `Brightness (cd/m²)`}}">
                         </div>
 
-                        <!-- 12. Deviation of LED luminance Center -->
-                        <div class="form-group">
-                            <label>Deviation of LED Luminance Center</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Deviation of LED luminance Center">
-                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Deviation of LED luminance Center`}}">
-                        </div>
-
-                        <!-- 13. Brightness Uniformity -->
-                        <div class="form-group">
-                            <label>Brightness Uniformity</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Brightness Uniformity">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. > 98%" value="{{index .Specs `Brightness Uniformity`}}">
-                        </div>
-
-                        <!-- 14. Contrast Ratio -->
-                        <div class="form-group">
-                            <label>Contrast Ratio</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Contrast Ratio">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 5000:1" value="{{index .Specs `Contrast Ratio`}}">
-                        </div>
-
-                        <!-- 15. Peak Power Consumption (W/m²) -->
-                        <div class="form-group">
-                            <label>Peak Power Consumption (W/m²)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Peak Power Consumption (W/m²)">
-                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Peak Power Consumption (W/m²)`}}">
-                        </div>
-
-                        <!-- 16. Avg Power Consumption (W/m²) -->
-                        <div class="form-group">
-                            <label>Avg Power Consumption (W/m²)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Avg Power Consumption (W/m²)">
-                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Avg Power Consumption (W/m²)`}}">
-                        </div>
-
-                        <!-- 17. Power Supply Requirements (V) -->
-                        <div class="form-group">
-                            <label>Power Supply Requirements (V)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Power Supply Requirements (V)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. AC 110V-240V" value="{{index .Specs `Power Supply Requirements (V)`}}">
-                        </div>
-
-                        <!-- 18. Single Module Current (A) -->
-                        <div class="form-group">
-                            <label>Single Module Current (A)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Single Module Current (A)">
-                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Single Module Current (A)`}}">
-                        </div>
-
-                        <!-- 19. Drive Mode -->
-                        <div class="form-group">
-                            <label>Drive Mode</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Drive Mode (Constant current drive)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="Constant current drive" value="{{index .Specs `Drive Mode (Constant current drive)`}}">
-                        </div>
-
-                        <!-- 20. Frame Rate (Hz) -->
-                        <div class="form-group">
-                            <label>Frame Rate (Hz)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Frame Rate (Hz)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 50/60 Hz" value="{{index .Specs `Frame Rate (Hz)`}}">
-                        </div>
-
-                        <!-- 21. Refresh Rate (Hz) -->
+                        <!-- 9. Refresh Rate (Hz) -->
                         <div class="form-group">
                             <label>Refresh Rate (Hz)</label>
                             <input type="hidden" name="spec_category[]" value="Indoor LED">
@@ -234,47 +154,7 @@
                             <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 3840Hz" value="{{index .Specs `Refresh Rate (Hz)`}}">
                         </div>
 
-                        <!-- 22. Lifetime (hrs) -->
-                        <div class="form-group">
-                            <label>Lifetime (hrs)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Lifetime (hrs)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 100,000 hrs" value="{{index .Specs `Lifetime (hrs)`}}">
-                        </div>
-
-                        <!-- 23. Operation Temperature (°C) -->
-                        <div class="form-group">
-                            <label>Operation Temperature (°C)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Operation Temperature (°C)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="-10°C to +40°C" value="{{index .Specs `Operation Temperature (°C)`}}">
-                        </div>
-
-                        <!-- 24. Storage Temperature (°C) -->
-                        <div class="form-group">
-                            <label>Storage Temperature (°C)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Storage Temperature (°C)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="-20°C to +50°C" value="{{index .Specs `Storage Temperature (°C)`}}">
-                        </div>
-
-                        <!-- 25. Operation Humidity (RH) -->
-                        <div class="form-group">
-                            <label>Operation Humidity (RH)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Operation Humidity (RH)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="10% - 80% RH" value="{{index .Specs `Operation Humidity (RH)`}}">
-                        </div>
-
-                        <!-- 26. Storage Humidity (RH) -->
-                        <div class="form-group">
-                            <label>Storage Humidity (RH)</label>
-                            <input type="hidden" name="spec_category[]" value="Indoor LED">
-                            <input type="hidden" name="spec_key[]" value="Storage Humidity (RH)">
-                            <input type="text" name="spec_value[]" class="product-input" placeholder="10% - 85% RH" value="{{index .Specs `Storage Humidity (RH)`}}">
-                        </div>
-
-                        <!-- IMAGES -->
+                        <!-- IMAGES GALLERY -->
 
                         <div class="form-group full-width">
                             <label>Indoor LED Images Gallery</label>
