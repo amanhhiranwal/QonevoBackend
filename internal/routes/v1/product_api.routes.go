@@ -72,4 +72,30 @@ func ProductAPIRoutes(
 			}
 		},
 	)
+
+	// =====================================
+	// OUTDOOR & INDOOR LED API ENDPOINTS
+	// =====================================
+
+	mux.HandleFunc(
+		"/api/v1/outdoor-leds",
+		func(w http.ResponseWriter, r *http.Request) {
+			if r.Method == http.MethodGet {
+				product.GetOutdoorLEDsAPI(w, r)
+			} else {
+				http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			}
+		},
+	)
+
+	mux.HandleFunc(
+		"/api/v1/indoor-leds",
+		func(w http.ResponseWriter, r *http.Request) {
+			if r.Method == http.MethodGet {
+				product.GetIndoorLEDsAPI(w, r)
+			} else {
+				http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			}
+		},
+	)
 }

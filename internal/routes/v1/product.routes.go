@@ -85,6 +85,68 @@ func ProductRoutes(
 	)
 
 	// =====================================
+	// Outdoor LED Routes
+	// =====================================
+
+	mux.Handle(
+		"/outdoor-leds",
+		middleware.RequireAuth(
+			http.HandlerFunc(
+				product.OutdoorLEDIndex,
+			),
+		),
+	)
+
+	mux.Handle(
+		"/outdoor-leds/create",
+		middleware.RequireAuth(
+			http.HandlerFunc(
+				product.CreateOutdoorLEDPage,
+			),
+		),
+	)
+
+	mux.Handle(
+		"/outdoor-leds/edit/",
+		middleware.RequireAuth(
+			http.HandlerFunc(
+				product.EditOutdoorLEDPage,
+			),
+		),
+	)
+
+	// =====================================
+	// Indoor LED Routes
+	// =====================================
+
+	mux.Handle(
+		"/indoor-leds",
+		middleware.RequireAuth(
+			http.HandlerFunc(
+				product.IndoorLEDIndex,
+			),
+		),
+	)
+
+	mux.Handle(
+		"/indoor-leds/create",
+		middleware.RequireAuth(
+			http.HandlerFunc(
+				product.CreateIndoorLEDPage,
+			),
+		),
+	)
+
+	mux.Handle(
+		"/indoor-leds/edit/",
+		middleware.RequireAuth(
+			http.HandlerFunc(
+				product.EditIndoorLEDPage,
+			),
+		),
+	)
+
+	// =====================================
 	// Edit Product Page
 	// =====================================
 

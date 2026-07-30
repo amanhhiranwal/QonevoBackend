@@ -162,7 +162,7 @@ func (a *AuthController) Login(
 		Secure:   secure,
 		SameSite: http.SameSiteLaxMode,
 		Path:     "/",
-		MaxAge:   3600,
+		MaxAge:   a.config.JWTExpiryHours * 3600,
 	})
 
 	w.Header().Set(
@@ -208,7 +208,7 @@ func (a *AuthController) LoginPagePost(
 		Secure:   secure,
 		SameSite: http.SameSiteLaxMode,
 		Path:     "/",
-		MaxAge:   3600,
+		MaxAge:   a.config.JWTExpiryHours * 3600,
 	})
 
 	http.Redirect(

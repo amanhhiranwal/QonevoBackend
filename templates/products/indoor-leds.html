@@ -1,0 +1,162 @@
+{{define "indoor-leds.html"}}
+
+{{template "header" .}}
+
+<div class="dashboard-layout">
+
+    {{template "sidebar" .}}
+
+    <main class="dashboard-main">
+
+        {{template "navbar" .}}
+
+        <section class="dashboard-content products-page">
+
+            <div class="products-header">
+
+                <div>
+                    <h1>Indoor LED Displays</h1>
+                    <p>Manage and organize your Indoor LED display products</p>
+                </div>
+
+                <a href="/indoor-leds/create" class="btn btn-primary btn-lg">
+                    + Add Indoor LED
+                </a>
+
+            </div>
+
+            <div class="products-card">
+
+                <div class="table-responsive">
+
+                    <table class="products-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Indoor LED</th>
+                                <th>Pixel Pitch</th>
+                                <th>Brightness</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {{if .Products}}
+
+                                {{range .Products}}
+
+                                <tr>
+
+                                    <td class="product-id">
+                                        #{{.ID}}
+                                    </td>
+
+                                    <td>
+                                        <div class="product-info">
+                                            <div class="product-image-wrapper">
+                                                {{if .Thumbnail}}
+                                                <img src="{{.Thumbnail}}" alt="{{.Name}}" class="product-image">
+                                                {{else}}
+                                                <div class="product-placeholder">
+                                                    No Image
+                                                </div>
+                                                {{end}}
+                                            </div>
+
+                                            <div class="product-meta">
+                                                <h6>{{.Name}}</h6>
+                                                <p>{{.Subheading}}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="spec-column">
+                                            {{$pitch := .GetSpecValue "Indoor LED" "Pixel Pitch (mm)"}}
+                                            {{if $pitch}}
+                                            <div class="spec-item">
+                                                <strong>Pixel Pitch:</strong>
+                                                <span>{{$pitch}}</span>
+                                            </div>
+                                            {{else}}
+                                            <span class="text-muted">-</span>
+                                            {{end}}
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="spec-column">
+                                            {{$bright := .GetSpecValue "Indoor LED" "White Balance Brightness (nits)"}}
+                                            {{if $bright}}
+                                            <div class="spec-item">
+                                                <strong>Brightness:</strong>
+                                                <span>{{$bright}}</span>
+                                            </div>
+                                            {{else}}
+                                            <span class="text-muted">-</span>
+                                            {{end}}
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        {{if .IsActive}}
+                                        <span class="status-badge active">Active</span>
+                                        {{else}}
+                                        <span class="status-badge inactive">Inactive</span>
+                                        {{end}}
+                                    </td>
+
+                                    <td>
+                                        <div class="table-actions">
+                                            <a href="/indoor-leds/edit/{{.ID}}" class="btn-action edit">
+                                                Edit
+                                            </a>
+
+                                            <form method="POST" action="/products/delete/{{.ID}}" onsubmit="return confirm('Delete this Indoor LED display?')">
+                                                <button type="submit" class="btn-action delete">
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                                {{end}}
+
+                            {{else}}
+
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="empty-products">
+                                            <h3>No Indoor LED displays found</h3>
+                                            <p>Start by creating your first Indoor LED display.</p>
+                                            <a href="/indoor-leds/create" class="btn btn-primary">
+                                                Create Indoor LED
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            {{end}}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{{template "footer" .}}
+
+{{end}}

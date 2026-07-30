@@ -296,6 +296,15 @@ func (s *ProductService) DeleteProduct(
 	)
 }
 
+func (s *ProductService) ResetProductSpecifications(
+	productID int64,
+) error {
+
+	return s.repo.DeleteProductSpecificationsByProductID(
+		productID,
+	)
+}
+
 // =====================================
 // Delete Product Image
 // =====================================
@@ -303,6 +312,11 @@ func (s *ProductService) DeleteProduct(
 func (s *ProductService) DeleteProductImage(
 	id int64,
 ) error {
+
+	img, err := s.repo.GetProductImageByID(id)
+	if err == nil && img != nil && s.s3Service != nil {
+		_ = s.s3Service.DeleteFileByURL(img.ImageURL)
+	}
 
 	return s.repo.DeleteProductImage(
 		id,
@@ -319,6 +333,13 @@ func (s *ProductService) CountProducts() (
 ) {
 
 	return s.repo.CountProducts()
+}
+
+func (s *ProductService) CountProductsByType(
+	productType string,
+) (int, error) {
+
+	return s.repo.CountProductsByType(productType)
 }
 
 func (s *ProductService) GetByID(

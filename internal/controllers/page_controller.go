@@ -111,15 +111,33 @@ func (p *PageController) Dashboard(
 	r *http.Request,
 ) {
 
-	totalProducts, err := p.productService.CountProducts()
-
+	totalIFP, err := p.productService.CountProductsByType("IFP")
 	if err != nil {
+		log.Printf("failed to count IFP products: %v", err)
+		totalIFP = 0
+	}
 
-		log.Printf(
-			"failed to count products: %v",
-			err,
-		)
+	totalCamera, err := p.productService.CountProductsByType("CAMERA")
+	if err != nil {
+		log.Printf("failed to count cameras: %v", err)
+		totalCamera = 0
+	}
 
+	totalOutdoorLED, err := p.productService.CountProductsByType("OUTDOOR_LED")
+	if err != nil {
+		log.Printf("failed to count outdoor LEDs: %v", err)
+		totalOutdoorLED = 0
+	}
+
+	totalIndoorLED, err := p.productService.CountProductsByType("INDOOR_LED")
+	if err != nil {
+		log.Printf("failed to count indoor LEDs: %v", err)
+		totalIndoorLED = 0
+	}
+
+	totalProducts, err := p.productService.CountProducts()
+	if err != nil {
+		log.Printf("failed to count products: %v", err)
 		totalProducts = 0
 	}
 
@@ -129,10 +147,14 @@ func (p *PageController) Dashboard(
 		w,
 		"dashboard.html",
 		map[string]any{
-			"Title":         "Dashboard",
-			"IsLoggedIn":    true,
-			"UserID":        userID,
-			"TotalProducts": totalProducts,
+			"Title":           "Dashboard",
+			"IsLoggedIn":      true,
+			"UserID":          userID,
+			"TotalIFP":        totalIFP,
+			"TotalCamera":     totalCamera,
+			"TotalOutdoorLED": totalOutdoorLED,
+			"TotalIndoorLED":  totalIndoorLED,
+			"TotalProducts":   totalProducts,
 		},
 	)
 }

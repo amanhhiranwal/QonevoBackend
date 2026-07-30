@@ -193,6 +193,26 @@ func (s *S3Service) UploadMultipleFiles(
 // Delete File
 // =====================================
 
+func (s *S3Service) ExtractKeyFromURL(rawURL string) string {
+	// Example URL: https://bucket.s3.region.amazonaws.com/products/12345.jpg
+	if rawURL == "" {
+		return ""
+	}
+	parts := strings.Split(rawURL, ".amazonaws.com/")
+	if len(parts) == 2 {
+		return parts[1]
+	}
+	return rawURL
+}
+
+func (s *S3Service) DeleteFileByURL(rawURL string) error {
+	key := s.ExtractKeyFromURL(rawURL)
+	if key == "" {
+		return nil
+	}
+	return s.DeleteFile(key)
+}
+
 func (s *S3Service) DeleteFile(
 	key string,
 ) error {

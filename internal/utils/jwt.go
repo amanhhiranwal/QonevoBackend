@@ -8,15 +8,24 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var jwtSecret = []byte(os.Getenv("JWT_SECRET"))
-
 type Claims struct {
 	UserID int64 `json:"user_id"`
 	jwt.RegisteredClaims
 }
 
+func getJWTSecret() []byte {
+	secret := os.Getenv("JWT_SECRET")
+	if secret == "" {
+		secret = "change-me"
+	}
+	return []byte(secret)
+}
+
 // 🔐 Generate token
 func GenerateToken(userID int64, secret string, expiry int) (string, error) {
+	if secret == "" {
+		secret = "change-me"
+	}
 	claims := Claims{
 		UserID: userID,
 		RegisteredClaims: jwt.RegisteredClaims{
@@ -37,7 +46,10 @@ func ParseToken(tokenStr string) (*Claims, error) {
 		tokenStr,
 		&Claims{},
 		func(token *jwt.Token) (interface{}, error) {
-			return jwtSecret, nil
+			if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+				return nil, errors.New("unexpected signing method")
+			}
+			return getJWTSecret(), nil
 		},
 	)
 
@@ -53,34 +65,7 @@ func ParseToken(tokenStr string) (*Claims, error) {
 	return claims, nil
 }
 
-
-func ValidateToken(
-	tokenString string,
-) (*jwt.Token, error) {
-
-	secret := os.Getenv("JWT_SECRET")
-
-	token, err := jwt.Parse(
-		tokenString,
-		func(token *jwt.Token) (interface{}, error) {
-
-			_, ok := token.Method.(*jwt.SigningMethodHMAC)
-
-			if !ok {
-				return nil, errors.New("invalid token")
-			}
-
-			return []byte(secret), nil
-		},
-	)
-
-	if err != nil {
-		return nil, err
-	}
-
-	if !token.Valid {
-		return nil, errors.New("invalid token")
-	}
-
-	return token, nil
+// 🔐 Validate token and return Claims
+func ValidateToken(tokenString string) (*Claims, error) {
+	return ParseToken(tokenString)
 }

@@ -1,0 +1,372 @@
+{{define "create-outdoor-led.html"}}
+
+{{template "header" .}}
+
+<div class="dashboard-layout">
+
+    {{template "sidebar" .}}
+
+    <main class="dashboard-main">
+
+        {{template "navbar" .}}
+
+        <section class="dashboard-content">
+
+            <div class="form-card">
+
+                <div class="form-header">
+                    <h1>
+                        {{if .IsEdit}}
+                        Edit Outdoor LED Display
+                        {{else}}
+                        Create Outdoor LED Display
+                        {{end}}
+                    </h1>
+
+                    <p>
+                        {{if .IsEdit}}
+                        Update Outdoor LED panel details and specs
+                        {{else}}
+                        Add a new Outdoor LED display panel to inventory
+                        {{end}}
+                    </p>
+                </div>
+
+                <form method="POST" action="{{if .IsEdit}}/products/update/{{.Product.ID}}{{else}}/products{{end}}"
+                    enctype="multipart/form-data" class="product-form">
+
+                    <input type="hidden" name="product_type" value="OUTDOOR_LED">
+
+                    <div class="form-grid">
+
+                        <!-- BASIC INFO -->
+
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" name="name" required class="product-input" value="{{.Product.Name}}">
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="google_integration" {{if .Product.GoogleIntegration}}checked{{end}}>
+                                Google Integration
+                            </label>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Subheading</label>
+                            <textarea name="subheading" rows="3" class="product-input">{{.Product.Subheading}}</textarea>
+                        </div>
+
+                        <!-- OUTDOOR LED DISPLAY SPECIFICATIONS -->
+
+                        <div class="full-width">
+                            <h3 class="spec-title">
+                                Outdoor LED Display Specifications
+                            </h3>
+                        </div>
+
+                        <!-- 1. Pixel Structure -->
+                        <div class="form-group">
+                            <label>Pixel Structure</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Pixel Structure">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. DIP / SMD" value="{{index .Specs `Pixel Structure`}}">
+                        </div>
+
+                        <!-- 2. Pixel Pitch (mm) -->
+                        <div class="form-group">
+                            <label>Pixel Pitch (mm)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Pixel Pitch (mm)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. P3.91, P4.81" value="{{index .Specs `Pixel Pitch (mm)`}}">
+                        </div>
+
+                        <!-- 3. Module Resolution (WxH) -->
+                        <div class="form-group">
+                            <label>Module Resolution (WxH)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Module Resolution (WxH)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 64x64" value="{{index .Specs `Module Resolution (WxH)`}}">
+                        </div>
+
+                        <!-- 4. Module Size (mm) (WxH) -->
+                        <div class="form-group">
+                            <label>Module Size (mm) (WxH)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Module Size (mm) (WxH)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 250x250" value="{{index .Specs `Module Size (mm) (WxH)`}}">
+                        </div>
+
+                        <!-- 5. Module Weight (Kg) -->
+                        <div class="form-group">
+                            <label>Module Weight (Kg)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Module Weight (Kg)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 0.45" value="{{index .Specs `Module Weight (Kg)`}}">
+                        </div>
+
+                        <!-- 6. Unit Area (m²) -->
+                        <div class="form-group">
+                            <label>Unit Area (m²)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Unit Area (m²)">
+                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Unit Area (m²)`}}">
+                        </div>
+
+                        <!-- 7. Pixel Density (dots/m²) -->
+                        <div class="form-group">
+                            <label>Pixel Density (dots/m²)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Pixel Density (dots/m²)">
+                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Pixel Density (dots/m²)`}}">
+                        </div>
+
+                        <!-- 8. White Balance Brightness (nits) -->
+                        <div class="form-group">
+                            <label>White Balance Brightness (nits)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="White Balance Brightness (nits)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 5500" value="{{index .Specs `White Balance Brightness (nits)`}}">
+                        </div>
+
+                        <!-- 9. Color Temperature (K) -->
+                        <div class="form-group">
+                            <label>Color Temperature (K)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Color Temperature (K)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 6500K - 9500K" value="{{index .Specs `Color Temperature (K)`}}">
+                        </div>
+
+                        <!-- 10. Horizontal Viewing Angle -->
+                        <div class="form-group">
+                            <label>Horizontal Viewing Angle</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Horizontal Viewing Angle">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 140°" value="{{index .Specs `Horizontal Viewing Angle`}}">
+                        </div>
+
+                        <!-- 11. Vertical Viewing Angle -->
+                        <div class="form-group">
+                            <label>Vertical Viewing Angle</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Vertical Viewing Angle">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 120°" value="{{index .Specs `Vertical Viewing Angle`}}">
+                        </div>
+
+                        <!-- 12. Deviation from the Color Luminous Center -->
+                        <div class="form-group">
+                            <label>Deviation from Color Luminous Center</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Deviation from the Color Luminous Center">
+                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Deviation from the Color Luminous Center`}}">
+                        </div>
+
+                        <!-- 13. Brightness Uniformity -->
+                        <div class="form-group">
+                            <label>Brightness Uniformity</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Brightness Uniformity">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. > 97%" value="{{index .Specs `Brightness Uniformity`}}">
+                        </div>
+
+                        <!-- 14. Contrast Ratio -->
+                        <div class="form-group">
+                            <label>Contrast Ratio</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Contrast Ratio">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 5000:1" value="{{index .Specs `Contrast Ratio`}}">
+                        </div>
+
+                        <!-- 15. Peak Power Consumption (W/m²) -->
+                        <div class="form-group">
+                            <label>Peak Power Consumption (W/m²)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Peak Power Consumption (W/m²)">
+                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Peak Power Consumption (W/m²)`}}">
+                        </div>
+
+                        <!-- 16. Average Power Consumption (W/m²) -->
+                        <div class="form-group">
+                            <label>Average Power Consumption (W/m²)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Average Power Consumption (W/m²)">
+                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Average Power Consumption (W/m²)`}}">
+                        </div>
+
+                        <!-- 17. Power Supply Requirements (V) -->
+                        <div class="form-group">
+                            <label>Power Supply Requirements (V)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Power Supply Requirements (V)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. AC 110V-240V" value="{{index .Specs `Power Supply Requirements (V)`}}">
+                        </div>
+
+                        <!-- 18. Single Module Current (A) -->
+                        <div class="form-group">
+                            <label>Single Module Current (A)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Single Module Current (A)">
+                            <input type="text" name="spec_value[]" class="product-input" value="{{index .Specs `Single Module Current (A)`}}">
+                        </div>
+
+                        <!-- 19. Drive Mode -->
+                        <div class="form-group">
+                            <label>Drive Mode</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Drive Mode (Constant current drive)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="Constant current drive" value="{{index .Specs `Drive Mode (Constant current drive)`}}">
+                        </div>
+
+                        <!-- 20. Frame Rate (Hz) -->
+                        <div class="form-group">
+                            <label>Frame Rate (Hz)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Frame Rate (Hz)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 50/60 Hz" value="{{index .Specs `Frame Rate (Hz)`}}">
+                        </div>
+
+                        <!-- 21. Refresh Rate (Hz) -->
+                        <div class="form-group">
+                            <label>Refresh Rate (Hz)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Refresh Rate (Hz)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 1920Hz - 3840Hz" value="{{index .Specs `Refresh Rate (Hz)`}}">
+                        </div>
+
+                        <!-- 22. Typical Lifespan (hours) -->
+                        <div class="form-group">
+                            <label>Typical Lifespan (hours)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Typical Lifespan (hours)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 100,000 hrs" value="{{index .Specs `Typical Lifespan (hours)`}}">
+                        </div>
+
+                        <!-- 23. Working Temperature Range (°C) -->
+                        <div class="form-group">
+                            <label>Working Temperature Range (°C)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Working Temperature Range (°C)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="-20°C to +50°C" value="{{index .Specs `Working Temperature Range (°C)`}}">
+                        </div>
+
+                        <!-- 24. Storage Temperature Range (°C) -->
+                        <div class="form-group">
+                            <label>Storage Temperature Range (°C)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Storage Temperature Range (°C)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="-40°C to +60°C" value="{{index .Specs `Storage Temperature Range (°C)`}}">
+                        </div>
+
+                        <!-- 25. Working Humidity Range (RH) -->
+                        <div class="form-group">
+                            <label>Working Humidity Range (RH)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Working Humidity Range (RH)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="10% - 90% RH" value="{{index .Specs `Working Humidity Range (RH)`}}">
+                        </div>
+
+                        <!-- 26. Storage Humidity Range (RH) -->
+                        <div class="form-group">
+                            <label>Storage Humidity Range (RH)</label>
+                            <input type="hidden" name="spec_category[]" value="Outdoor LED">
+                            <input type="hidden" name="spec_key[]" value="Storage Humidity Range (RH)">
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="10% - 95% RH" value="{{index .Specs `Storage Humidity Range (RH)`}}">
+                        </div>
+
+                        <!-- IMAGES -->
+
+                        <div class="form-group full-width">
+                            <label>Outdoor LED Images Gallery</label>
+                            <input type="file" name="images" multiple class="product-input">
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="/outdoor-leds" class="btn-secondary">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="btn-primary">
+                            {{if .IsEdit}}
+                            Update Outdoor LED
+                            {{else}}
+                            Save Outdoor LED
+                            {{end}}
+                        </button>
+                    </div>
+
+                </form>
+
+                {{if .IsEdit}}
+
+                <div class="product-images-section">
+
+                    <div class="images-header">
+                        <div>
+                            <h3>Product Images</h3>
+                            <p class="images-subtitle">Upload new images and manage existing gallery.</p>
+                        </div>
+                    </div>
+
+                    <form method="POST" action="/products/images/upload/{{.Product.ID}}" enctype="multipart/form-data" class="upload-image-form">
+                        <div class="form-group">
+                            <label>Upload More Images</label>
+                            <input type="file" name="images" multiple accept="image/*" class="product-input">
+                            <small class="form-help">Select one or more images to add to this panel.</small>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            Upload Images
+                        </button>
+                    </form>
+
+                    {{if .Product.Images}}
+
+                    <div class="edit-product-gallery">
+                        {{range .Product.Images}}
+                        <div class="edit-gallery-card">
+                            <div class="edit-gallery-image-wrapper">
+                                <img src="{{.ImageURL}}" alt="Outdoor LED Image" class="edit-gallery-image">
+                                {{if .IsPrimary}}
+                                <span class="primary-image-badge">Primary</span>
+                                {{end}}
+                            </div>
+
+                            <div class="edit-gallery-actions">
+                                <form method="POST" action="/products/image/delete/{{.ID}}" class="image-action-form" onsubmit="return confirm('Delete this image?')">
+                                    <button type="submit" class="btn-image-action danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        {{end}}
+                    </div>
+
+                    {{else}}
+
+                    <div class="empty-image-state">
+                        <div class="empty-image-icon">🖼️</div>
+                        <h4>No Images Uploaded</h4>
+                        <p>Upload Outdoor LED images to build your gallery.</p>
+                    </div>
+
+                    {{end}}
+
+                </div>
+
+                {{end}}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{{template "footer" .}}
+
+{{end}}

@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"context"
 	"net/http"
 
 	"qonevo-backend/internal/utils"
@@ -27,7 +28,7 @@ func RequireAuth(next http.Handler) http.Handler {
 			return
 		}
 
-		_, err = utils.ValidateToken(cookie.Value)
+		claims, err := utils.ValidateToken(cookie.Value)
 
 		if err != nil {
 
@@ -48,7 +49,8 @@ func RequireAuth(next http.Handler) http.Handler {
 			return
 		}
 
-		next.ServeHTTP(w, r)
+		ctx := context.WithValue(r.Context(), "user_id", claims.UserID)
+		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }
 

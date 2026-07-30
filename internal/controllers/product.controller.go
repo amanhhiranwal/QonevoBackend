@@ -379,23 +379,15 @@ func (c *ProductController) Store(
 	// Redirect
 	// =====================================
 
-	if productType == "CAMERA" {
-
-		http.Redirect(
-			w,
-			r,
-			"/cameras",
-			http.StatusSeeOther,
-		)
-
-	} else {
-
-		http.Redirect(
-			w,
-			r,
-			"/products",
-			http.StatusSeeOther,
-		)
+	switch productType {
+	case "CAMERA":
+		http.Redirect(w, r, "/cameras", http.StatusSeeOther)
+	case "OUTDOOR_LED":
+		http.Redirect(w, r, "/outdoor-leds", http.StatusSeeOther)
+	case "INDOOR_LED":
+		http.Redirect(w, r, "/indoor-leds", http.StatusSeeOther)
+	default:
+		http.Redirect(w, r, "/products", http.StatusSeeOther)
 	}
 }
 
@@ -630,19 +622,13 @@ func (c *ProductController) Update(
 	err = c.service.UpdateProduct(
 		product,
 	)
+
+	// Reset existing specifications to prevent duplication on update
+	_ = c.service.ResetProductSpecifications(productID)
+
 	specCategories := r.Form["spec_category[]"]
 	specKeys := r.Form["spec_key[]"]
 	specValues := r.Form["spec_value[]"]
-
-	// penguin
-
-	// log.Println("categories:", len(specCategories))
-	// log.Println("keys:", len(specKeys))
-	// log.Println("values:", len(specValues))
-
-	// log.Println("specCategories:", specCategories)
-	// log.Println("specKeys:", specKeys)
-	// log.Println("specValues:", specValues)
 
 	for i := range specKeys {
 
@@ -708,23 +694,15 @@ func (c *ProductController) Update(
 		return
 	}
 
-	if productType == "CAMERA" {
-
-		http.Redirect(
-			w,
-			r,
-			"/cameras",
-			http.StatusSeeOther,
-		)
-
-	} else {
-
-		http.Redirect(
-			w,
-			r,
-			"/products",
-			http.StatusSeeOther,
-		)
+	switch productType {
+	case "CAMERA":
+		http.Redirect(w, r, "/cameras", http.StatusSeeOther)
+	case "OUTDOOR_LED":
+		http.Redirect(w, r, "/outdoor-leds", http.StatusSeeOther)
+	case "INDOOR_LED":
+		http.Redirect(w, r, "/indoor-leds", http.StatusSeeOther)
+	default:
+		http.Redirect(w, r, "/products", http.StatusSeeOther)
 	}
 }
 
@@ -808,24 +786,20 @@ func (c *ProductController) Delete(
 	}
 
 	// Redirect according to product type
-	if product.ProductType != nil &&
-		*product.ProductType == "CAMERA" {
+	pType := ""
+	if product.ProductType != nil {
+		pType = *product.ProductType
+	}
 
-		http.Redirect(
-			w,
-			r,
-			"/cameras",
-			http.StatusSeeOther,
-		)
-
-	} else {
-
-		http.Redirect(
-			w,
-			r,
-			"/products",
-			http.StatusSeeOther,
-		)
+	switch pType {
+	case "CAMERA":
+		http.Redirect(w, r, "/cameras", http.StatusSeeOther)
+	case "OUTDOOR_LED":
+		http.Redirect(w, r, "/outdoor-leds", http.StatusSeeOther)
+	case "INDOOR_LED":
+		http.Redirect(w, r, "/indoor-leds", http.StatusSeeOther)
+	default:
+		http.Redirect(w, r, "/products", http.StatusSeeOther)
 	}
 }
 
@@ -1466,4 +1440,172 @@ func (c *ProductController) GetIFPFiltersAPI(
 	json.NewEncoder(w).Encode(
 		response,
 	)
+}
+
+// =====================================
+// OUTDOOR LED CONTROLLER HANDLERS
+// =====================================
+
+func (c *ProductController) OutdoorLEDIndex(
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+
+	products, err := c.service.GetProductsByType("OUTDOOR_LED")
+	if err != nil {
+		log.Printf("outdoor led fetch error: %v", err)
+		http.Error(w, "failed to load Outdoor LED displays", http.StatusInternalServerError)
+		return
+	}
+
+	c.page.render(w, "outdoor-leds.html", map[string]any{
+		"Title":      "Outdoor LED Displays",
+		"IsLoggedIn": true,
+		"Products":   products,
+	})
+}
+
+func (c *ProductController) CreateOutdoorLEDPage(
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+
+	c.page.render(w, "create-outdoor-led.html", map[string]any{
+		"Title":      "Create Outdoor LED Display",
+		"IsLoggedIn": true,
+		"IsEdit":     false,
+		"Specs":      map[string]string{},
+	})
+}
+
+func (c *ProductController) EditOutdoorLEDPage(
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+
+	idStr := strings.TrimPrefix(r.URL.Path, "/outdoor-leds/edit/")
+	productID, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+
+	product, err := c.service.GetProductByID(productID)
+	if err != nil || product == nil {
+		http.NotFound(w, r)
+		return
+	}
+
+	specs, err := c.service.GetProductSpecsMap(productID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	c.page.render(w, "create-outdoor-led.html", map[string]any{
+		"Title":      "Edit Outdoor LED Display",
+		"IsLoggedIn": true,
+		"IsEdit":     true,
+		"Product":    product,
+		"Specs":      specs,
+	})
+}
+
+func (c *ProductController) GetOutdoorLEDsAPI(
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+
+	products, err := c.service.GetProductsByType("OUTDOOR_LED")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(products)
+}
+
+// =====================================
+// INDOOR LED CONTROLLER HANDLERS
+// =====================================
+
+func (c *ProductController) IndoorLEDIndex(
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+
+	products, err := c.service.GetProductsByType("INDOOR_LED")
+	if err != nil {
+		log.Printf("indoor led fetch error: %v", err)
+		http.Error(w, "failed to load Indoor LED displays", http.StatusInternalServerError)
+		return
+	}
+
+	c.page.render(w, "indoor-leds.html", map[string]any{
+		"Title":      "Indoor LED Displays",
+		"IsLoggedIn": true,
+		"Products":   products,
+	})
+}
+
+func (c *ProductController) CreateIndoorLEDPage(
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+
+	c.page.render(w, "create-indoor-led.html", map[string]any{
+		"Title":      "Create Indoor LED Display",
+		"IsLoggedIn": true,
+		"IsEdit":     false,
+		"Specs":      map[string]string{},
+	})
+}
+
+func (c *ProductController) EditIndoorLEDPage(
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+
+	idStr := strings.TrimPrefix(r.URL.Path, "/indoor-leds/edit/")
+	productID, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+
+	product, err := c.service.GetProductByID(productID)
+	if err != nil || product == nil {
+		http.NotFound(w, r)
+		return
+	}
+
+	specs, err := c.service.GetProductSpecsMap(productID)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	c.page.render(w, "create-indoor-led.html", map[string]any{
+		"Title":      "Edit Indoor LED Display",
+		"IsLoggedIn": true,
+		"IsEdit":     true,
+		"Product":    product,
+		"Specs":      specs,
+	})
+}
+
+func (c *ProductController) GetIndoorLEDsAPI(
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+
+	products, err := c.service.GetProductsByType("INDOOR_LED")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(products)
 }

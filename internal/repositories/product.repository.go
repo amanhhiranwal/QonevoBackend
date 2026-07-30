@@ -431,6 +431,41 @@ func (r *ProductRepository) GetProductSpecsMap(
 // Delete Product Image
 // =====================================
 
+func (r *ProductRepository) GetProductImageByID(
+	id int64,
+) (*models.ProductImage, error) {
+
+	query := `
+	SELECT
+		id,
+		product_id,
+		image_url,
+		is_primary,
+		created_at
+	FROM product_images
+	WHERE id = $1
+	`
+
+	var img models.ProductImage
+
+	err := r.db.QueryRow(query, id).Scan(
+		&img.ID,
+		&img.ProductID,
+		&img.ImageURL,
+		&img.IsPrimary,
+		&img.CreatedAt,
+	)
+
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+		return nil, err
+	}
+
+	return &img, nil
+}
+
 func (r *ProductRepository) DeleteProductImage(
 	id int64,
 ) error {
@@ -448,6 +483,19 @@ func (r *ProductRepository) DeleteProductImage(
 	return err
 }
 
+func (r *ProductRepository) DeleteProductSpecificationsByProductID(
+	productID int64,
+) error {
+
+	query := `
+	DELETE FROM product_specifications
+	WHERE product_id = $1
+	`
+
+	_, err := r.db.Exec(query, productID)
+	return err
+}
+
 func (r *ProductRepository) GetSpecsMap(
 	ctx context.Context,
 	productID int64,
@@ -455,9 +503,9 @@ func (r *ProductRepository) GetSpecsMap(
 
 	query := `
     SELECT
-        key,
-        value
-    FROM product_specs
+        spec_key,
+        spec_value
+    FROM product_specifications
     WHERE product_id = $1
     `
 
@@ -624,6 +672,27 @@ func (r *ProductRepository) CountProducts() (
 	var count int
 
 	err := r.db.QueryRow(query).Scan(&count)
+
+	if err != nil {
+		return 0, err
+	}
+
+	return count, nil
+}
+
+func (r *ProductRepository) CountProductsByType(
+	productType string,
+) (int, error) {
+
+	query := `
+	SELECT COUNT(*)
+	FROM products
+	WHERE product_type = $1
+	`
+
+	var count int
+
+	err := r.db.QueryRow(query, productType).Scan(&count)
 
 	if err != nil {
 		return 0, err
