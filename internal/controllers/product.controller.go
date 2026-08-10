@@ -245,6 +245,8 @@ func (c *ProductController) Store(
 	specKeys := r.Form["spec_key[]"]
 	specValues := r.Form["spec_value[]"]
 
+	seenStoreSpecs := make(map[string]bool)
+
 	for i := range specKeys {
 
 		if i >= len(specCategories) ||
@@ -267,6 +269,12 @@ func (c *ProductController) Store(
 		if key == "" || value == "" {
 			continue
 		}
+
+		specCatKey := category + ":" + key
+		if seenStoreSpecs[specCatKey] {
+			continue
+		}
+		seenStoreSpecs[specCatKey] = true
 
 		specification := &models.ProductSpecification{
 			ProductID: productID,
@@ -630,6 +638,8 @@ func (c *ProductController) Update(
 	specKeys := r.Form["spec_key[]"]
 	specValues := r.Form["spec_value[]"]
 
+	seenUpdateSpecs := make(map[string]bool)
+
 	for i := range specKeys {
 
 		if i >= len(specCategories) || i >= len(specValues) {
@@ -643,6 +653,12 @@ func (c *ProductController) Update(
 		if key == "" || value == "" {
 			continue
 		}
+
+		specCatKey := category + ":" + key
+		if seenUpdateSpecs[specCatKey] {
+			continue
+		}
+		seenUpdateSpecs[specCatKey] = true
 
 		specification := &models.ProductSpecification{
 			ProductID: productID,
@@ -667,15 +683,6 @@ func (c *ProductController) Update(
 				value,
 			)
 		}
-
-		// if saveErr != nil {
-		// 	log.Printf(
-		// 		"failed to save specification %s=%s: %v",
-		// 		key,
-		// 		value,
-		// 		saveErr,
-		// 	)
-		// }
 	}
 
 	if err != nil {

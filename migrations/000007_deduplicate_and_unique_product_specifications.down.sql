@@ -1,0 +1,2 @@
+ALTER TABLE product_specifications
+DROP CONSTRAINT IF EXISTS uq_product_specifications_prod_cat_key;

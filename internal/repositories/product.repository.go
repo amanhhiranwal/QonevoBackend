@@ -121,6 +121,9 @@ func (r *ProductRepository) CreateProductSpecification(
 		spec_value
 	)
 	VALUES ($1, $2, $3, $4)
+	ON CONFLICT (product_id, category, spec_key)
+	DO UPDATE SET
+		spec_value = EXCLUDED.spec_value
 	`
 
 	_, err := r.db.Exec(
@@ -319,9 +322,8 @@ func (r *ProductRepository) GetProductSpecifications(
 		spec_value
 	FROM product_specifications
 	WHERE product_id = $1
-	ORDER BY category ASC, id DESC
+	ORDER BY id ASC
 	`
-	// ORDER BY category ASC, id ASC
 
 	rows, err := r.db.Query(
 		query,
@@ -334,9 +336,9 @@ func (r *ProductRepository) GetProductSpecifications(
 
 	defer rows.Close()
 
-	categoryMap := make(
-		map[string][]models.ProductSpecification,
-	)
+	var categoryOrder []string
+	categoryItemsMap := make(map[string][]models.ProductSpecification)
+	seenCategoryKeys := make(map[string]int) // "category:key" -> index
 
 	for rows.Next() {
 
@@ -354,29 +356,36 @@ func (r *ProductRepository) GetProductSpecifications(
 			return nil, err
 		}
 
-		categoryMap[category] = append(
+		if _, exists := categoryItemsMap[category]; !exists {
+			categoryOrder = append(categoryOrder, category)
+			categoryItemsMap[category] = []models.ProductSpecification{}
+		}
 
-			categoryMap[category],
+		specItem := models.ProductSpecification{
+			ProductID: productID,
+			Category:  category,
+			SpecKey:   key,
+			SpecValue: value,
+		}
 
-			models.ProductSpecification{
-				Category:  category,
-				SpecKey:   key,
-				SpecValue: value,
-			},
-		)
+		catKey := category + ":" + key
+		if idx, seen := seenCategoryKeys[catKey]; seen {
+			// Overwrite previous duplicate with latest value
+			categoryItemsMap[category][idx] = specItem
+		} else {
+			seenCategoryKeys[catKey] = len(categoryItemsMap[category])
+			categoryItemsMap[category] = append(categoryItemsMap[category], specItem)
+		}
 	}
 
 	var categories []models.ProductSpecificationCategory
 
-	for category, items := range categoryMap {
-
+	for _, category := range categoryOrder {
 		categories = append(
-
 			categories,
-
 			models.ProductSpecificationCategory{
 				Category: category,
-				Items:    items,
+				Items:    categoryItemsMap[category],
 			},
 		)
 	}
@@ -778,7 +787,7 @@ func (r *ProductRepository) GetProductSpecificationsByProductID(
 		spec_value
 	FROM product_specifications
 	WHERE product_id = $1
-	ORDER BY category ASC, id ASC
+	ORDER BY id ASC
 	`
 
 	rows, err := r.db.Query(
@@ -792,9 +801,9 @@ func (r *ProductRepository) GetProductSpecificationsByProductID(
 
 	defer rows.Close()
 
-	categoryMap := make(
-		map[string][]models.ProductSpecification,
-	)
+	var categoryOrder []string
+	categoryItemsMap := make(map[string][]models.ProductSpecification)
+	seenCategoryKeys := make(map[string]int) // "category:key" -> index in slice
 
 	for rows.Next() {
 
@@ -812,22 +821,29 @@ func (r *ProductRepository) GetProductSpecificationsByProductID(
 			return nil, err
 		}
 
-		categoryMap[spec.Category] =
-			append(
-				categoryMap[spec.Category],
-				spec,
-			)
+		if _, exists := categoryItemsMap[spec.Category]; !exists {
+			categoryOrder = append(categoryOrder, spec.Category)
+			categoryItemsMap[spec.Category] = []models.ProductSpecification{}
+		}
+
+		catKey := spec.Category + ":" + spec.SpecKey
+		if idx, seen := seenCategoryKeys[catKey]; seen {
+			// Overwrite previous duplicate with latest value
+			categoryItemsMap[spec.Category][idx] = spec
+		} else {
+			seenCategoryKeys[catKey] = len(categoryItemsMap[spec.Category])
+			categoryItemsMap[spec.Category] = append(categoryItemsMap[spec.Category], spec)
+		}
 	}
 
 	var categories []models.ProductSpecificationCategory
 
-	for category, items := range categoryMap {
-
+	for _, category := range categoryOrder {
 		categories = append(
 			categories,
 			models.ProductSpecificationCategory{
 				Category: category,
-				Items:    items,
+				Items:    categoryItemsMap[category],
 			},
 		)
 	}
