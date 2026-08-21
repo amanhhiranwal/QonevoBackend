@@ -82,6 +82,30 @@
                                 value="{{index .Specs `Model`}}">
                         </div>
 
+                        <!-- CAMERA TYPE -->
+
+                        <div class="form-group">
+                            <label>Camera Type</label>
+
+                            <input type="hidden" name="spec_category[]" value="Camera">
+                            <input type="hidden" name="spec_key[]" value="Camera Type">
+
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. PTZ / ePTZ / Dome"
+                                value="{{index .Specs `Camera Type`}}">
+                        </div>
+
+                        <!-- RESOLUTION -->
+
+                        <div class="form-group">
+                            <label>Resolution</label>
+
+                            <input type="hidden" name="spec_category[]" value="Camera">
+                            <input type="hidden" name="spec_key[]" value="Resolution">
+
+                            <input type="text" name="spec_value[]" class="product-input" placeholder="e.g. 4K UHD / 1080p"
+                                value="{{index .Specs `Resolution`}}">
+                        </div>
+
                         <!-- MEGAPIXEL -->
 
                         <div class="form-group">

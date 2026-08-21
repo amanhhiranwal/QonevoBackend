@@ -47,8 +47,8 @@
 
                                 <th>ID</th>
                                 <th>Camera</th>
+                                <th>Camera Type</th>
                                 <th>Resolution</th>
-                                <th>Lens</th>
                                 <th>Features</th>
                                 <th>Status</th>
                                 <th class="text-end">Actions</th>
@@ -109,13 +109,61 @@
 
                                     </td>
 
+                                    <!-- Camera Type -->
+
+                                    <td>
+
+                                        <div class="spec-column">
+
+                                            {{$camType := .GetSpecValue "Camera" "Camera Type"}}
+
+                                            {{if $camType}}
+
+                                            <div class="spec-item">
+
+                                                <strong>
+                                                    Type:
+                                                </strong>
+
+                                                <span>
+                                                    {{$camType}}
+                                                </span>
+
+                                            </div>
+
+                                            {{else}}
+
+                                            <span class="text-muted">-</span>
+
+                                            {{end}}
+
+                                        </div>
+
+                                    </td>
+
                                     <!-- Resolution -->
 
                                     <td>
 
                                         <div class="spec-column">
 
-                                            {{if .Resolution}}
+                                            {{$res := .GetSpecValue "Camera" "Resolution"}}
+
+                                            {{if $res}}
+
+                                            <div class="spec-item">
+
+                                                <strong>
+                                                    Resolution:
+                                                </strong>
+
+                                                <span>
+                                                    {{$res}}
+                                                </span>
+
+                                            </div>
+
+                                            {{else if .Resolution}}
 
                                             <div class="spec-item">
 
@@ -129,13 +177,15 @@
 
                                             </div>
 
+                                            {{else}}
+
+                                            <span class="text-muted">-</span>
+
                                             {{end}}
 
                                         </div>
 
                                     </td>
-
-                                    <!-- Lens -->
 
                                     
 
