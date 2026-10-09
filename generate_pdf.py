@@ -147,7 +147,8 @@ def build_pdf(filename):
     json_sample = """{
   "fullName": "Jane Doe",
   "email": "jane@example.com",
-  "phoneNumber": "9876543210",
+  "countryCode": "+61",
+  "phoneNumber": "1234567890",
   "companyName": "Acme Corp",
   "websiteUrl": "https://example.com",
   "helpMessage": "Inquiry regarding Outdoor LED panels"

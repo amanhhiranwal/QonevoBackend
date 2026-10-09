@@ -29,6 +29,8 @@ type CreateContactRequest struct {
 
 	Email string `json:"email"`
 
+	CountryCode string `json:"countryCode"`
+
 	PhoneNumber string `json:"phoneNumber"`
 
 	CompanyName string `json:"companyName"`
@@ -85,6 +87,10 @@ func (c *ContactController) CreateContact(
 
 	req.Email = strings.TrimSpace(
 		strings.ToLower(req.Email),
+	)
+
+	req.CountryCode = strings.TrimSpace(
+		req.CountryCode,
 	)
 
 	req.PhoneNumber = strings.TrimSpace(
@@ -146,17 +152,66 @@ func (c *ContactController) CreateContact(
 		return
 	}
 
+	if req.PhoneNumber == "" {
+
+		http.Error(
+			w,
+			"phone number is required",
+			http.StatusBadRequest,
+		)
+
+		return
+	}
+
+	var fullPhone string
+
+	if req.CountryCode != "" {
+		if !strings.HasPrefix(req.CountryCode, "+") {
+			req.CountryCode = "+" + req.CountryCode
+		}
+
+		countryCodeRegex := regexp.MustCompile(
+			`^\+[1-9]\d{0,3}$`,
+		)
+
+		if !countryCodeRegex.MatchString(req.CountryCode) {
+			http.Error(
+				w,
+				"invalid country code",
+				http.StatusBadRequest,
+			)
+
+			return
+		}
+
+		if strings.HasPrefix(req.PhoneNumber, "+") {
+			fullPhone = req.PhoneNumber
+		} else {
+			fullPhone = req.CountryCode + req.PhoneNumber
+		}
+	} else if strings.HasPrefix(req.PhoneNumber, "+") {
+		fullPhone = req.PhoneNumber
+	} else {
+		http.Error(
+			w,
+			"country code is required",
+			http.StatusBadRequest,
+		)
+
+		return
+	}
+
 	phoneRegex := regexp.MustCompile(
-		`^\d{10}$`,
+		`^\+[1-9][0-9\s\.\-]{6,18}$`,
 	)
 
 	if !phoneRegex.MatchString(
-		req.PhoneNumber,
+		fullPhone,
 	) {
 
 		http.Error(
 			w,
-			"phone number must be 10 digits",
+			"invalid phone number",
 			http.StatusBadRequest,
 		)
 
@@ -183,7 +238,7 @@ func (c *ContactController) CreateContact(
 
 		Email: req.Email,
 
-		PhoneNumber: req.PhoneNumber,
+		PhoneNumber: fullPhone,
 
 		CompanyName: req.CompanyName,
 
