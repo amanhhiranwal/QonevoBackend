@@ -13,7 +13,11 @@ type Contact struct {
 
 	CompanyName string `json:"company_name"`
 
+	// Deprecated: replaced by City on the contact form. Kept so existing
+	// records and integrations that still send "websiteUrl" keep working.
 	WebsiteURL string `json:"website_url"`
+
+	City string `json:"city"`
 
 	HelpMessage string `json:"help_message"`
 

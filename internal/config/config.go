@@ -53,6 +53,17 @@ type Config struct {
 	// ============================================
 
 	MaxUploadSize int64
+
+	// ============================================
+	// EMAIL NOTIFICATIONS (optional)
+	// ============================================
+
+	SMTPHost        string
+	SMTPPort        string
+	SMTPUsername    string
+	SMTPPassword    string
+	SMTPFrom        string
+	ContactNotifyTo string
 }
 
 // ============================================
@@ -212,6 +223,17 @@ func Load() *Config {
 		// ========================================
 
 		MaxUploadSize: maxUploadSize,
+
+		// ========================================
+		// EMAIL
+		// ========================================
+
+		SMTPHost:        getEnv("SMTP_HOST", ""),
+		SMTPPort:        getEnv("SMTP_PORT", "587"),
+		SMTPUsername:    getEnv("SMTP_USERNAME", ""),
+		SMTPPassword:    getEnv("SMTP_PASSWORD", ""),
+		SMTPFrom:        getEnv("SMTP_FROM", ""),
+		ContactNotifyTo: getEnv("CONTACT_NOTIFY_TO", ""),
 	}
 }
 

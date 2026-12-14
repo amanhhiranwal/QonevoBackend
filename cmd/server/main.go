@@ -96,8 +96,17 @@ func main() {
 		s3Service,
 	)
 
+	emailService := services.NewEmailService(cfg)
+
+	if !emailService.Enabled() {
+		log.Println(
+			"contact email notifications disabled: set SMTP_HOST, SMTP_FROM and CONTACT_NOTIFY_TO to enable",
+		)
+	}
+
 	contactService := services.NewContactService(
 		contactRepo,
+		emailService,
 	)
 
 	// ============================================

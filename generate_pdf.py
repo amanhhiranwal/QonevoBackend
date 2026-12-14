@@ -150,7 +150,7 @@ def build_pdf(filename):
   "countryCode": "+61",
   "phoneNumber": "1234567890",
   "companyName": "Acme Corp",
-  "websiteUrl": "https://example.com",
+  "city": "Sydney",
   "helpMessage": "Inquiry regarding Outdoor LED panels"
 }"""
     story.append(Paragraph(json_sample.replace('\n', '<br/>').replace(' ', '&nbsp;'), code_box_style))

@@ -34,9 +34,10 @@ func (r *ContactRepository) CreateContact(
 		phone_number,
 		company_name,
 		website_url,
+		city,
 		help_message
 	)
-	VALUES ($1,$2,$3,$4,$5,$6)
+	VALUES ($1,$2,$3,$4,$5,$6,$7)
 	`
 
 	_, err := r.db.Exec(
@@ -46,6 +47,7 @@ func (r *ContactRepository) CreateContact(
 		contact.PhoneNumber,
 		contact.CompanyName,
 		contact.WebsiteURL,
+		contact.City,
 		contact.HelpMessage,
 	)
 
